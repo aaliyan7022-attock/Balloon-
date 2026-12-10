@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALIYAN AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#10002b,#240046,#5a189a);color:white;min-height:100vh}
+header{text-align:center;padding:24px 10px;background:#ffffff12;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff30}
+h1{margin:0;color:#ff80ed;text-shadow:0 0 18px #e000ff}
+header p{color:#ddd}
+.container{max-width:650px;margin:25px auto;padding:15px}
+.card{background:#ffffff12;border:1px solid #ffffff35;border-radius:22px;padding:20px;box-shadow:0 0 25px #d000ff30;backdrop-filter:blur(15px)}
+.welcome{text-align:center;padding:20px}
+.avatar{font-size:65px;text-shadow:0 0 20px #ff00e6}
+button{background:transparent;color:white;border:1px solid #ff80ed;border-radius:14px;padding:13px;cursor:pointer;font-size:15px;box-shadow:0 0 12px #d000ff50}
+button:active{box-shadow:0 0 25px #ff00e6}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:15px 0}
+.actions button{flex:1;min-width:120px}
+#chat{height:320px;overflow:auto;background:#10002b80;border-radius:15px;padding:12px;margin:15px 0}
+.msg{padding:12px;margin:9px 0;border-radius:14px;max-width:90%;overflow-wrap:anywhere}
+.user{background:#8a2be2;margin-left:auto}
+.bot{background:#ffffff20;border:1px solid #ffffff25}
+.inputrow{display:flex;gap:8px}
+input{min-width:0;flex:1;background:#ffffff15;color:white;border:1px solid #ff80ed;border-radius:13px;padding:14px;outline:none}
+input::placeholder{color:#ddd}
+footer{text-align:center;padding:20px;color:#ddd;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>👑 ALIYAN AI</h1>
+<p>Your Smart AI Companion ❤️</p>
+</header>
+<div class="container">
+<div class="card welcome">
+<div class="avatar">🤖</div>
+<h2>Hello Aliyan ❤️</h2>
+<p>Welcome Back! Your AI Companion is here.</p>
+</div>
+<div class="actions">
+<button onclick="showChat()">💬 Chat</button>
+<button onclick="voice()">🎤 Voice Assistant</button>
+<button onclick="alert('Wallpaper feature coming soon!')">🖼️ Wallpaper</button>
+<button onclick="changeTheme()">🎨 Change Theme</button>
+</div>
+<div class="card">
+<h3>💜 AI Chat Assistant</h3>
+<div id="chat">
+<div class="msg bot">السلام علیکم علیان! ❤️ میں آپ کا AI اسسٹنٹ ہوں۔ مجھ سے بات کریں!</div>
+</div>
+<div class="inputrow">
+<input id="message" placeholder="اپنا پیغام لکھیں..." onkeydown="if(event.key==='Enter')send()">
+<button onclick="send()">➤</button>
+</div>
+<div class="actions">
+<button onclick="voice()">🎙️ بول کر لکھیں</button>
+<button onclick="speak()">🔊 جواب سنیں</button>
+</div>
+</div>
+</div>
+<footer>Made with ❤️ for Aliyan | ALIYAN AI</footer>
+<script>
+let lastReply="وعلیکم السلام علیان! ❤️";
+function showChat(){document.getElementById("message").focus()}
+function send(){
+let input=document.getElementById("message");
+let value=input.value.trim();
+if(!value)return;
+let chat=document.getElementById("chat");
+chat.innerHTML+='<div class="msg user"></div>';
+chat.lastElementChild.textContent=value;
+let reply="آپ کا پیغام موصول ہوگیا علیان! ❤️ حقیقی AI جواب کے لیے ابھی AI سروس کنیکٹ کرنا باقی ہے۔";
+if(value.includes("سلام")||value.toLowerCase().includes("hello"))reply="وعلیکم السلام علیان! ❤️ کیسے ہیں آپ؟";
+if(value.includes("نام"))reply="میرا نام ALIYAN AI ہے۔ 👑";
+if(value.includes("کون"))reply="میں علیان کا بنایا ہوا AI اسسٹنٹ ہوں۔ 🤖";
+lastReply=reply;
+chat.innerHTML+='<div class="msg bot"></div>';
+chat.lastElementChild.textContent=reply;
+chat.scrollTop=chat.scrollHeight;
+input.value="";
+}
+function voice(){
+if(!("webkitSpeechRecognition" in window)){alert("آپ کے براؤزر میں وائس فیچر دستیاب نہیں۔");return}
+let rec=new webkitSpeechRecognition();
+rec.lang="ur-PK";
+rec.onresult=e=>{document.getElementById("message").value=e.results[0][0].transcript;send()};
+rec.start();
+}
+function speak(){
+if("speechSynthesis" in window){
+let utter=new SpeechSynthesisUtterance(lastReply);
+utter.lang="ur-PK";
+speechSynthesis.speak(utter);
+}
+}
+let themes=["#10002b,#240046,#5a189a","#001219,#005f73,#0a9396","#240046,#7209b7,#f72585","#03045e,#0077b6,#00b4d8"];
+let t=0;
+function changeTheme(){t=(t+1)%themes.length;document.body.style.background="linear-gradient(135deg,"+themes[t]+")"}
+</script>
+</body>
+</html>
